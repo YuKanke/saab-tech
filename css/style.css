@@ -691,6 +691,7 @@ body:has(dialog[open]) { overflow: hidden; }
   grid-template-columns: 4.2em minmax(0, 1fr);
   column-gap: 12px;
   line-height: 1.75;
+  word-break: auto-phrase;
   padding: 0 0 22px 28px;
   border-left: 2px solid var(--wash-teal);
   margin-left: 6px;
@@ -845,7 +846,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .faq details[open] summary::after { content: "−"; }
 
-.faq .a { position: relative; padding: 0 0 20px 34px; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.85; }
+.faq .a { position: relative; padding: 0 0 20px 34px; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.85;  word-break: auto-phrase; }
 
 /* --- Contact ---------------------------------------------------------------------- */
 
