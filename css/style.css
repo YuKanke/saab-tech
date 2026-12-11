@@ -247,6 +247,16 @@ a { color: var(--teal); }
   box-shadow: 0 30px 60px -30px rgba(20, 85, 95, 0.55);
 }
 
+/* 窓の内側にもう一本、細いアーチの枠 */
+.hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px 999px 10px 10px;
+  pointer-events: none;
+}
+
 .hero-bg {
   position: absolute;
   inset: 0;
