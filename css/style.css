@@ -36,6 +36,11 @@ body {
 
 img { max-width: 100%; height: auto; display: block; }
 
+/* 読みやすさ: 見出しは文節の切れ目で折り返して行の長さをそろえ、
+   本文は最後の行に1〜2文字だけ残らないようにする */
+h1, h2, h3, summary { word-break: auto-phrase; text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
+
 a { color: var(--teal); }
 
 :focus-visible {
@@ -199,8 +204,10 @@ a { color: var(--teal); }
 }
 
 .hero-lead {
-  max-width: 36em;
+  max-width: 34em;
   margin: 0 auto 36px;
+  word-break: auto-phrase;
+  text-wrap: balance;
   color: rgba(255, 255, 255, 0.95);
   text-shadow: 0 1px 2px rgba(16, 60, 68, 0.25);
 }
@@ -326,6 +333,8 @@ a { color: var(--teal); }
   max-width: 38em;
   margin: 20px auto 0;
   color: var(--ink-soft);
+  word-break: auto-phrase;
+  text-wrap: balance;
 }
 
 /* --- Worries (お困りごと) ------------------------------------------------ */
@@ -350,9 +359,25 @@ a { color: var(--teal); }
   margin-bottom: 8px;
 }
 
-.worry small { color: var(--ink-soft); font-weight: 400; }
+.worry small {
+  display: block;
+  color: var(--ink-soft);
+  font-weight: 400;
+  font-size: 0.9rem;
+  line-height: 1.75;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
 
-.worries-close { text-align: center; margin-top: 36px; font-weight: 500; }
+.worries-close {
+  max-width: 44em;
+  margin: 40px auto 0;
+  text-align: center;
+  font-weight: 500;
+  line-height: 2;
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
 
 /* --- Services ------------------------------------------------------------ */
 
@@ -419,12 +444,12 @@ a { color: var(--teal); }
   line-height: 1.55;
 }
 
-.service p { font-size: 0.93rem; color: var(--ink-soft); }
+.service p { font-size: 0.93rem; line-height: 1.8; color: var(--ink-soft); }
 
 /* 3列表示で最後の1枚だけが余る場合は中央寄せする */
 .services .service:last-child:nth-child(3n + 1) { grid-column: 2; }
 
-.services-note { text-align: center; margin-top: 40px; color: var(--ink-soft); }
+.services-note { text-align: center; margin-top: 40px; color: var(--ink-soft); word-break: auto-phrase; text-wrap: balance; }
 
 /* --- Cases ---------------------------------------------------------------- */
 
@@ -544,7 +569,7 @@ a { color: var(--teal); }
 
 .case-date { color: var(--ink-soft); }
 
-.case h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.6; }
+.case h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.6; word-break: auto-phrase; }
 
 .case p { font-size: 0.88rem; color: var(--ink-soft); }
 
@@ -645,7 +670,11 @@ body:has(dialog[open]) { overflow: hidden; }
 .profile-card h3 { font-family: var(--font-display); font-size: 1.3rem; margin-bottom: 2px; }
 .profile-card .en { font-size: 0.8rem; letter-spacing: 0.14em; color: var(--ink-soft); margin-bottom: 14px; }
 .profile-card .role { font-size: 0.88rem; font-weight: 700; color: var(--teal); margin-bottom: 14px; }
-.profile-card p { font-size: 0.9rem; color: var(--ink-soft); text-align: left; }
+.profile-card p { font-size: 0.9rem; color: var(--ink-soft); text-align: left; line-height: 1.8; }
+/* 名前の下のローマ字と肩書きは名前と同じく中央にそろえる */
+.profile-card .en,
+.profile-card .role { text-align: center; }
+.profile-card .role { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 
 .profile-body h3 {
   font-family: var(--font-display);
@@ -657,7 +686,12 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .milestones li {
   position: relative;
-  padding: 0 0 20px 28px;
+  /* 年を同じ幅の列に置き、本文の書き出しをそろえる */
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  column-gap: 12px;
+  line-height: 1.75;
+  padding: 0 0 22px 28px;
   border-left: 2px solid var(--wash-teal);
   margin-left: 6px;
 }
@@ -668,18 +702,27 @@ body:has(dialog[open]) { overflow: hidden; }
   content: "";
   position: absolute;
   left: -7px;
-  top: 8px;
+  top: 7px;
   width: 12px;
   height: 12px;
   border-radius: 50%;
   background: var(--teal-bright);
 }
 
-.milestones .year { font-weight: 700; font-family: var(--font-display); margin-right: 10px; color: var(--deep); }
+.milestones .year { font-weight: 700; font-family: var(--font-display); color: var(--deep); white-space: nowrap; }
 
 .skill-groups { display: grid; gap: 14px; }
 
-.skill-group { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: baseline; }
+.skill-group {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 12px;
+  align-items: baseline;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.skill-group:last-child { padding-bottom: 0; border-bottom: 0; }
 
 .skill-group dt { font-weight: 700; font-size: 0.9rem; }
 
@@ -718,9 +761,9 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 
 .flow-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
-.flow-step p { font-size: 0.86rem; color: var(--ink-soft); }
+.flow-step p { font-size: 0.88rem; line-height: 1.8; color: var(--ink-soft); }
 
-.flow-note { text-align: center; margin-top: 36px; color: var(--ink-soft); font-size: 0.95rem; }
+.flow-note { text-align: center; margin-top: 40px; color: var(--ink-soft); font-size: 0.95rem; word-break: auto-phrase; text-wrap: balance; }
 .flow-note strong { color: var(--deep); }
 
 /* --- Pricing ---------------------------------------------------------------- */
@@ -735,18 +778,23 @@ body:has(dialog[open]) { overflow: hidden; }
   text-align: center;
 }
 
-.price-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+.price-card h3 { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: var(--ink-soft); }
 
+/* 約束の中身（大きい文字）が1行に収まる大きさにし、説明との間に区切り線を入れる */
 .price-card .big {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-size: clamp(1.5rem, 2.5vw, 1.9rem);
+  line-height: 1.4;
   font-weight: 700;
   color: var(--teal);
-  margin-bottom: 10px;
+  white-space: nowrap;
+  margin-bottom: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
 }
 
-.price-card p { font-size: 0.88rem; color: var(--ink-soft); text-align: left; }
+.price-card p { font-size: 0.9rem; line-height: 1.8; color: var(--ink-soft); text-align: left; }
 
 /* --- FAQ ----------------------------------------------------------------------- */
 
@@ -762,10 +810,25 @@ body:has(dialog[open]) { overflow: hidden; }
 .faq summary {
   cursor: pointer;
   list-style: none;
-  padding: 18px 32px 18px 0;
+  padding: 18px 32px 18px 34px;
   font-weight: 700;
+  line-height: 1.7;
   position: relative;
 }
+
+/* 質問と答えの頭に Q / A を置き、どちらを読んでいるか分かるようにする */
+.faq summary::before,
+.faq .a::before {
+  position: absolute;
+  left: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.faq summary::before { content: "Q"; top: 18px; color: var(--teal-bright); }
+.faq .a::before { content: "A"; top: 0; color: var(--leaf); }
 
 .faq summary::-webkit-details-marker { display: none; }
 
@@ -782,7 +845,7 @@ body:has(dialog[open]) { overflow: hidden; }
 
 .faq details[open] summary::after { content: "−"; }
 
-.faq .a { padding: 0 0 20px; color: var(--ink-soft); font-size: 0.94rem; }
+.faq .a { position: relative; padding: 0 0 20px 34px; color: var(--ink-soft); font-size: 0.94rem; line-height: 1.85; }
 
 /* --- Contact ---------------------------------------------------------------------- */
 
@@ -794,7 +857,7 @@ body:has(dialog[open]) { overflow: hidden; }
   display: block;
   font-weight: 700;
   font-size: 0.9rem;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .req {
@@ -817,7 +880,8 @@ body:has(dialog[open]) { overflow: hidden; }
   font-size: 1rem;
   color: var(--ink);
   background: #fff;
-  border: 1px solid var(--line);
+  /* 入力欄の枠が背景に溶けないよう、少し濃い線にする */
+  border: 1px solid #c8dcda;
   border-radius: 8px;
   padding: 12px 14px;
 }
@@ -886,8 +950,27 @@ body:has(dialog[open]) { overflow: hidden; }
 .prose p { margin-bottom: 16px; font-size: 0.95rem; }
 
 .prose ol { padding-left: 1.6em; font-size: 0.95rem; }
-.prose ol li { margin-bottom: 8px; }
-.prose ol ol { margin-top: 8px; }
+.prose ol li { margin-bottom: 10px; }
+.prose ol li::marker { color: var(--teal); font-weight: 700; }
+
+/* 入れ子の箇条は番号を (1) の形にし、左に線を引いて親の項目との関係を見せる */
+.prose ol ol {
+  list-style: paren-decimal;
+  margin: 10px 0 4px;
+  padding: 2px 0 2px 2.6em;
+  border-left: 2px solid var(--wash-teal);
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+.prose ol ol li { margin-bottom: 6px; }
+.prose ol ol li::marker { color: var(--ink-soft); font-weight: 500; }
+.prose ol ol ol { list-style: lower-alpha; }
+
+@counter-style paren-decimal {
+  system: extends decimal;
+  prefix: "(";
+  suffix: ") ";
+}
 
 /* --- Service page (ai-advisory.html など個別サービスページ) ------------------- */
 
@@ -1043,7 +1126,8 @@ body:has(dialog[open]) { overflow: hidden; }
   vertical-align: 2px;
 }
 
-.pricing-more { text-align: center; margin-top: 36px; color: var(--ink-soft); }
+.pricing-more { text-align: center; margin-top: 40px; color: var(--ink-soft); word-break: auto-phrase; text-wrap: balance; }
+.pricing-more a { font-weight: 700; white-space: nowrap; }
 
 /* 料金プラン */
 .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -1153,8 +1237,7 @@ body:has(dialog[open]) { overflow: hidden; }
 .plan-note h3 { font-family: var(--font-display); font-size: 1.05rem; margin-bottom: 10px; }
 .plan-note ul { padding-left: 1.2em; font-size: 0.9rem; color: var(--ink-soft); display: grid; gap: 6px; }
 
-/* 進め方（AI顧問ページ）: 番号を線でつないで順番を見せる。
-   トップの .flow はそのまま */
+/* 進め方・ご依頼の流れ（AI顧問ページとトップ）: 番号を線でつないで順番を見せる */
 .flow.flow-linked { column-gap: 20px; }
 
 .flow-linked .flow-step { margin-top: 84px; }
@@ -1319,6 +1402,10 @@ body:has(dialog[open]) { overflow: hidden; }
 
 @media (max-width: 640px) {
   .section { padding: 64px 0; }
+  .section-head { margin-bottom: 40px; }
+  /* 狭い画面では、複数行になる説明文を中央寄せにせず左に寄せて読みやすくする */
+  .section-lead, .worries-close { text-align: left; }
+  .milestones li { grid-template-columns: 1fr; }
   .services, .cases, .pricing, .worries, .flow { grid-template-columns: 1fr; }
   .skill-group { grid-template-columns: 1fr; gap: 4px; }
   .brand img { width: min(230px, calc(100vw - 132px)); height: auto; }
