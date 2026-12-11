@@ -965,7 +965,7 @@ body:has(dialog[open]) { overflow: hidden; }
 }
 .prose ol ol li { margin-bottom: 6px; }
 .prose ol ol li::marker { color: var(--ink-soft); font-weight: 500; }
-.prose ol ol ol { list-style: lower-alpha; }
+.prose ol ol ol { list-style: decimal; }
 
 @counter-style paren-decimal {
   system: extends decimal;
