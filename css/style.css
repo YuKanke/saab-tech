@@ -391,6 +391,8 @@ a { color: var(--teal); }
 
 @media (max-width: 640px) {
   .hero { padding-top: 40px; }
+  .hero-visual { aspect-ratio: 4 / 3; max-width: 380px; }
+  .hero-bridge { bottom: 10%; }
   .hero-facts { grid-template-columns: 1fr; }
   .hero-facts li { flex-direction: row; align-items: baseline; gap: 14px; padding: 14px 4px; }
   .hero-facts li + li { border-left: 0; border-top: 1px solid var(--line); }
