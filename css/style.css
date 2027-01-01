@@ -1276,6 +1276,9 @@ body:has(dialog[open]) { overflow: hidden; }
   background: var(--teal-bright);
 }
 
+/* AI顧問ページの進め方は3段階 */
+.flow.flow-3 { grid-template-columns: repeat(3, 1fr); }
+
 /* 担当者 */
 .advisor {
   max-width: 820px;
